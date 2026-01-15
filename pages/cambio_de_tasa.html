@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Calculadora de Cambio de Tasa - Ingeniería Económica" />
+        <link rel="stylesheet" href="../styles/styles.css">
+        <link rel="stylesheet" href="../styles/emergente.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <title>Cambio de Tasa - Calculadora</title>
+        <link rel="icon" href="../img/Icon.ico">
+    </head>
+    <body>
+        <header>
+            <img src="../img/Logo.png" alt="Logo" />
+            <button class="menu-toggle" onclick="toggleSidebar()">☰ Menú</button>
+        </header>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="../img/Logo.png" alt="Logo" />
+                <button class="sidebar-close" onclick="toggleSidebar()">&times;</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html">🏠 Inicio</a>
+                <a href="./interes_compuesto.html">Interés Compuesto</a>
+                <a href="./cambio_de_tasa.html" class="active">Cambio de Tasas</a>
+                <a href="./equivalencia.html">Equivalencia de Tasas</a>
+                <a href="./anualidad_vencida.html">Anualidad Vencida</a>
+                <a href="./anualidad_anticipada.html">Anualidad Anticipada</a>
+                <a href="./amortizacion.html">Amortización</a>
+                <a href="./capitalizacion.html">Capitalización</a>
+            </nav>
+        </aside>
+        <main>
+            <h1>Cambio de Tasa</h1>
+            <div class="datos">
+                <label for="C1" id="L1"></label>
+                <input type="number" id="C1" />
+                <select id="clase">
+                    <option value="1">%</option>
+                    <option value="2">Decimal</option>
+                </select>
+                <select id="anticipada">
+                    <option value>Seleccionar</option>
+                    <option value=true>Anticipada</option>
+                    <option value=false>No anticipada</option>
+                </select>
+                <select id="tasa">
+                    <option value>Seleccionar</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="efectivo">Periodo</option>
+                    <option value="nominal">Vencido</option>
+                    <option value="nominal">Convertible</option>
+                    <option value="nominal">Nominal</option>
+                    <option value="nominal">Capitalizable</option>
+                </select>
+                <select id="periodo">
+                    <option value>Seleccionar</option>
+                    <option value="1">Mensual</option>
+                    <option value="2">Bimestral</option>
+                    <option value="3">Trimestral</option>
+                    <option value="4">Cuatrimestral</option>
+                    <option value="6">Semestral</option>
+                    <option value="12">Anual</option>
+                </select>
+            </div>
+            <h1>A</h1>
+            <div class="datos">
+                <select id="a_clase">
+                    <option value="1">%</option>
+                    <option value="2">Decimal</option>
+                </select>
+                <select id="a_anticipada">
+                    <option value>Seleccionar</option>
+                    <option value=true>Anticipada</option>
+                    <option value=false>No anticipada</option>
+                </select>
+                <select id="a_tasa">
+                    <option value>Seleccionar</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="efectivo">Periodo</option>
+                    <option value="nominal">Vencido</option>
+                    <option value="nominal">Convertible</option>
+                    <option value="nominal">Nominal</option>
+                    <option value="nominal">Capitalizable</option>
+                </select>
+                <select id="a_periodo">
+                    <option value>Seleccionar</option>
+                    <option value="1">Mensual</option>
+                    <option value="2">Bimestral</option>
+                    <option value="3">Trimestral</option>
+                    <option value="4">Cuatrimestral</option>
+                    <option value="6">Semestral</option>
+                    <option value="12">Anual</option>
+                </select>
+            </div>
+            <button id="solucionar" class="btn" onclick="openModal()">Solucionar</button>
+            <!--
+            <label id="resultado" class="res"></label>-->
+
+            <!-- Modal -->
+                <div id="miModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close-btn" onclick="closeModal()">&times;</span>
+                        <h3>Resultado 👍</h3>
+                        <p><label id="resultado" class="res"></label></p>
+                    </div>
+
+                </div>
+
+        </main>
+        <footer>
+            <p>Desarrollado por Los siguientes integrantes</p>
+            <p>Yenser Rubio - Santago Lopez - Alfonso Triana - Angel Catillo</p>
+        </footer>
+    </body>
+</html>
+<script type="text/javascript">
+    let solucionar = document.getElementById("solucionar");
+    solucionar.addEventListener("click" , ()=>{
+        if(validar()){
+            if(parseInt(document.getElementById("C1").value) >= 0){
+
+                let campo = parseFloat(document.getElementById("C1").value);
+                let clase = document.getElementById("clase").value;
+                let anticipada = document.getElementById("anticipada").value;
+                let tasa = document.getElementById("tasa").value;
+                let periodo = document.getElementById("periodo").value;
+                let a_clase = document.getElementById("a_clase").value;
+                let a_anticipada = document.getElementById("a_anticipada").value;
+                let a_tasa = document.getElementById("a_tasa").value;
+                let a_periodo = document.getElementById("a_periodo").value;
+                if(clase == 1){
+                    campo = campo/100;
+                }
+                if(anticipada == "true"){
+                    if(anticipada == a_anticipada){
+                            if(tasa == "efectivo"){
+                                if(a_tasa == tasa){
+                                    console.log("ant, =, ef, =");
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("ant, =, ef, !=");
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                    campo = campo * (12/a_periodo);
+                                    console.log(campo);
+                                }
+                            }else{
+                                if(a_tasa == tasa){
+                                    console.log("ant, =, no, =");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                    campo = campo*(12/a_periodo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("ant, =, no, !=");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                }
+                            }
+                    }else{
+                            if(tasa == "efectivo"){
+                                if(a_tasa == tasa){
+                                    console.log("ant, !=, ef, =");
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                }else{
+                                    console.log("ant, !=, ef, !=");
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo * (12/a_periodo);
+                                    console.log(campo);
+                                }
+                            }else{
+                                if(a_tasa == tasa){
+                                    console.log("ant, !=, no, =");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo * (12/a_periodo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("ant, !=, no, !=");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = campo/(1-campo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                }
+                            }
+                    }
+                }else{
+                    if(anticipada == a_anticipada){
+                            if(tasa == "efectivo"){
+                                if(a_tasa == tasa){
+                                    console.log("!ant, =, ef, =");
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                }else{
+                                    console.log("!ant, =, ef, !=");
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo * (12/a_periodo);
+                                    console.log(campo);
+                                }
+                            }else{
+                                if(a_tasa == tasa){
+                                    console.log("!ant, =, no, =");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo*(12/a_periodo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("!ant, =, no, !=");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                }
+                            }
+                    }else{
+                            if(tasa == "efectivo"){
+                                if(a_tasa == tasa){
+                                    console.log("!ant, !=, ef, =");
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("!ant, !=, ef, !=");
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                    campo = campo*(12/a_periodo);
+                                    console.log(campo);
+                                }
+                            }else{
+                                if(a_tasa == tasa){
+                                    console.log("!ant, !=, no, =");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                    campo = campo * (12/a_periodo);
+                                    console.log(campo);
+                                }else{
+                                    console.log("!ant, !=, no, !=");
+                                    campo = campo/(12/periodo);
+                                    console.log(campo);
+                                    campo = (Math.pow(1+campo,(12/parseInt(periodo))/(12/parseInt(a_periodo))))-1;
+                                    console.log(campo + "--" + periodo + "--" + a_periodo);
+                                    campo = campo/(1+campo);
+                                    console.log(campo);
+                                }
+                            }
+                    }
+                }
+                if(a_clase == 1){
+                    campo = campo*100;
+                }
+                document.getElementById("resultado").innerHTML = campo.toFixed(6) + " " + name();
+
+            }else{
+                alert("El campo debe ser mayor a 0");
+            }
+        }else{
+            alert("Ingrese todos los datos");
+        }
+    });
+    
+    function validar(){
+        if(document.getElementById("tasa").style.display != "none" && document.getElementById("tasa").value==""){
+            return false
+        }
+        if(document.getElementById("periodo").style.display != "none" && document.getElementById("periodo").value==""){
+            return false
+        }
+        if(document.getElementById("anticipada").style.display != "none" && document.getElementById("anticipada").value==""){
+            return false
+        }
+        if(document.getElementById("a_anticipada").style.display != "none" && document.getElementById("a_anticipada").value==""){
+            return false
+        }
+        if(document.getElementById("C1").style.display != "none" && document.getElementById("C1").value==""){
+            return false
+        }
+        if(document.getElementById("a_tasa").style.display != "none" && document.getElementById("a_tasa").value==""){
+            return false
+        }
+        if(document.getElementById("a_periodo").style.display != "none" && document.getElementById("a_periodo").value==""){
+            return false
+        }
+        return true
+    }
+    function name (){
+        let name = "";
+
+        if(parseInt(document.getElementById("a_clase").value) == 1){
+            name += "% ";
+        }
+        switch(parseInt(document.getElementById("a_tasa").selectedIndex)){
+            case 1:{
+                name += "E";
+                break;
+            }
+            case 2:{
+                name += "P";
+                break;
+            }
+            case 3:{
+                name += "V";
+                break;
+            }
+            case 4:{
+                name += "C";
+                break;
+            }
+            case 5:{
+                name += "N";
+                break;
+            }
+        }
+        
+        switch(parseInt(document.getElementById("a_periodo").selectedIndex)){
+            case 1:{
+                name += "M";
+                break;
+            }
+            case 2:{
+                name += "B";
+                break;
+            }
+            case 3:{
+                name += "T";
+                break;
+            }
+            case 4:{
+                name += "C";
+                break;
+            }
+            case 5:{
+                name += "S";
+                break;
+            }
+            case 6:{
+                name += "A";
+                break;
+            }
+        }
+        if(document.getElementById("a_anticipada").value == "true"){
+            name += "a";
+        }
+        return name;
+    }
+</script>
+
+<script>
+    function openModal() {
+        document.getElementById("miModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        document.getElementById("miModal").style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    // Cierra el modal si haces clic fuera del contenido
+    window.onclick = function(event) {
+        const modal = document.getElementById("miModal");
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+
+    // Cierra el modal con la tecla ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        }
+    });
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+</script>

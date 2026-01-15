@@ -1,0 +1,40 @@
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../img/Logo.png" alt="Logo" />
+        <button class="sidebar-close" onclick="toggleSidebar()">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="./interes_compuesto.html">Interés Compuesto</a>
+        <a href="./cambio_de_tasa.html">Cambio de Tasas</a>
+        <a href="./equivalencia.html">Equivalencia de Tasas</a>
+        <a href="./anualidad_vencida.html">Anualidad Vencida</a>
+        <a href="./anualidad_anticipada.html">Anualidad Anticipada</a>
+        <a href="./amortizacion.html">Amortización</a>
+        <a href="./capitalizacion.html">Capitalización</a>
+    </nav>
+</aside>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    // Cierra el sidebar con la tecla ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        }
+    });
+</script>
+

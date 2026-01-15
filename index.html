@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora de Ingeniería Económica - Herramientas para cálculos financieros" />
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/emergente.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Calculadora de Ingeniería Económica</title>
+    <link rel="icon" href="./img/Icon.ico">
+</head>
+<body>
+    <header>
+        <img src="./img/Logo.png" alt="Logo" />
+        <button class="menu-toggle" onclick="toggleSidebar()">☰ Menú</button>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="./img/Logo.png" alt="Logo" />
+            <button class="sidebar-close" onclick="toggleSidebar()">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="./index.html" class="active">🏠 Inicio</a>
+            <a href="./pages/interes_compuesto.html">Interés Compuesto</a>
+            <a href="./pages/cambio_de_tasa.html">Cambio de Tasas</a>
+            <a href="./pages/equivalencia.html">Equivalencia de Tasas</a>
+            <a href="./pages/anualidad_vencida.html">Anualidad Vencida</a>
+            <a href="./pages/anualidad_anticipada.html">Anualidad Anticipada</a>
+            <a href="./pages/amortizacion.html">Amortización</a>
+            <a href="./pages/capitalizacion.html">Capitalización</a>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="hero-section">
+            <h1>Calculadora de Ingeniería Económica</h1>
+            <p class="hero-subtitle">Herramientas profesionales para resolver problemas financieros y económicos</p>
+        </div>
+
+        <div class="features-grid">
+            <a href="./pages/interes_compuesto.html" class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Interés Compuesto</h3>
+                <p>Calcula valor futuro, valor actual, interés y número de pagos con interés compuesto</p>
+            </a>
+
+            <a href="./pages/cambio_de_tasa.html" class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Cambio de Tasas</h3>
+                <p>Convierte entre diferentes tipos de tasas de interés (efectiva, nominal, anticipada)</p>
+            </a>
+
+            <a href="./pages/equivalencia.html" class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Equivalencia de Tasas</h3>
+                <p>Encuentra tasas equivalentes entre diferentes períodos de capitalización</p>
+            </a>
+
+            <a href="./pages/anualidad_vencida.html" class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Anualidad Vencida</h3>
+                <p>Calcula anualidades vencidas: valor futuro, valor presente, cuota y número de pagos</p>
+            </a>
+
+            <a href="./pages/anualidad_anticipada.html" class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Anualidad Anticipada</h3>
+                <p>Resuelve problemas de anualidades anticipadas con diferentes variables</p>
+            </a>
+
+            <a href="./pages/amortizacion.html" class="feature-card">
+                <div class="feature-icon">📉</div>
+                <h3>Amortización</h3>
+                <p>Genera tablas de amortización y calcula cuotas de préstamos</p>
+            </a>
+
+            <a href="./pages/capitalizacion.html" class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Capitalización</h3>
+                <p>Calcula capitalización de intereses y valor futuro de inversiones</p>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <button class="info-btn" onclick="openModal()">
+                <span class="info-icon">ℹ️</span>
+                <span>Ver Instrucciones de Uso</span>
+            </button>
+        </div>
+
+        <!-- Modal -->
+        <div id="miModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h3>Instrucciones de Uso</h3>
+                <div class="modal-body">
+                    <div class="instruction-item">
+                        <strong>📊 Porcentajes:</strong>
+                        <p>Se permite el uso de porcentajes exactos o con decimales. En caso de utilizar decimales, debe emplearse el punto (.) como separador decimal.</p>
+                    </div>
+                    <div class="instruction-item">
+                        <strong>📅 Cuotas Anuales:</strong>
+                        <p>En algunos casos, se solicitarán las cuotas correspondientes a cada año. Esta información es necesaria para determinar la tasa de interés aplicada en la transacción.</p>
+                    </div>
+                    <div class="instruction-item">
+                        <strong>💳 Amortización:</strong>
+                        <p>La amortización no requiere abono si así está especificado. De lo contrario, el programa solicitará dicho abono.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Desarrollado por Los siguientes integrantes</p>
+        <p>Yenser Rubio - Santago Lopez - Alfonso Triana - Angel Catillo</p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function openModal() {
+            document.getElementById("miModal").style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            document.getElementById("miModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // Cierra el modal si haces clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById("miModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Cierra el modal con la tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
